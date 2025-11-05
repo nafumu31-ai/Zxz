@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominio Deportivo | Artículos y Asesoramiento de Élite</title>
+    <style>
+        /* --- 1. Estilos Base y Variables --- */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        :root {
+            --rojo-principal: #e50914; /* Rojo fuerte */
+            --rojo-oscuro: #b80000;
+            --negro-texto: #1a1a1a;
+            --blanco-fondo: #ffffff;
+            --gris-claro: #ddd;
+            --gris-fondo-secundario: #ebebeb;
+        }
+        
+        .contenedor {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* --- 2. Elementos Comunes --- */
+        h3 {
+            color: var(--rojo-principal);
+            border-bottom: 3px solid var(--rojo-principal);
+            padding-bottom: 10px;
+            margin-top: 50px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            text-align: center;
+            font-size: 2.4em;
+            letter-spacing: 1px;
+            grid-column: 1 / -1; /* Títulos que abarcan todo el ancho */
+        }
+
+        .btn-principal {
+            background-color: var(--rojo-principal);
+            color: var(--blanco-fondo);
+            padding: 15px 35px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-principal:hover {
+            background-color: var(--rojo-oscuro);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- 3. Header y Navegación (ESTILOS MEJORADOS) --- */
+        header {
+            background-color: var(--negro-texto); /* Fondo negro para mejor contraste */
+            color: var(--blanco-fondo);
+            padding: 10px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            text-align: center; /* Centra el título en caso de colapso */
+        }
+
+        header nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header h1 { 
+            font-size: 2.2em; 
+            margin: 10px 0; 
+            letter-spacing: 3px; 
+            text-transform: uppercase; 
+            color: var(--rojo-principal); /* El logo destaca en rojo */
+        }
+
+        nav ul { 
+            list-style: none; 
+            padding: 0; 
+            margin-top: 10px;
+            display: flex; /* Para poner los botones en línea */
+            flex-wrap: wrap; /* Permite que los botones bajen en pantallas pequeñas */
+            justify-content: center; /* Centra la lista de botones */
+            gap: 15px; /* Espacio entre los botones */
+        }
+        
+        nav ul li { 
+            display: inline; 
+            margin: 5px 0; /* Espacio vertical para pantallas pequeñas */
+        }
+        
+        nav ul li a { 
+            color: var(--blanco-fondo); 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 8px 15px; /* Relleno para que parezcan botones */
+            border: 2px solid transparent; /* Borde transparente inicial */
+            border-radius: 5px;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        nav ul li a:hover { 
+            color: var(--rojo-principal); 
+            background-color: rgba(255, 255, 255, 0.1); 
+            border-color: var(--rojo-principal); /* Borde rojo al pasar el ratón */
+        }
+        
+        /* --- 4. Sección Hero (sin cambios) --- */
+        .hero {
+            background-color: var(--negro-texto);
+            color: var(--blanco-fondo);
+            text-align: center;
+            padding: 80px 20px;
+            background-image: url('https://cdn.pixabay.com/photo/2017/08/02/16/09/sport-2571408_1280.jpg'); 
+            background-size: cover;
+            background-position: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); z-index: 1; }
+        .hero * { position: relative; z-index: 2; }
+        .hero h2 { font-size: 3.5em; margin-bottom: 15px; color: var(--rojo-principal); text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8); }
+        .hero p { font-size: 1.3em; margin-bottom: 40px; max-width: 900px; margin-left: auto; margin-right: auto; }
+
+        /* --- 5. Productos (sin cambios) --- */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .producto-card { /* ... estilos ... */ }
+        .producto-card img { /* ... estilos ... */ }
+        .producto-card .precio { /* ... estilos ... */ }
+
+        /* --- 6. Pestañas de Asesoramiento (sin cambios) --- */
+        .tab-nav { /* ... estilos ... */ }
+        .tab-btn { /* ... estilos ... */ }
+        .tab-btn.active { /* ... estilos ... */ }
+        .tab-content { /* ... estilos ... */ }
+        .tab-content.active { /* ... estilos ... */ }
+        @keyframes fadeIn { /* ... estilos ... */ }
+
+        /* --- 7. Galería de Imágenes (sin cambios) --- */
+        .galeria-grid { /* ... estilos ... */ }
+        .galeria-item { /* ... estilos ... */ }
+        .galeria-item:hover { /* ... estilos ... */ }
+        .galeria-item img { /* ... estilos ... */ }
+
+        /* --- 8. Testimonios (sin cambios) --- */
+        .testimonios { /* ... estilos ... */ }
+        .testimonios h3 { /* ... estilos ... */ }
+        .testimonio-card { /* ... estilos ... */ }
+
+        /* --- 9. Formulario de Contacto/Suscripción y CHAT (sin cambios significativos) --- */
+        .contacto-chat-grid {
+            background-color: var(--gris-fondo-secundario);
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .contact-form-container form { /* ... estilos ... */ }
+        .contact-form-container .full-width { /* ... estilos ... */ }
+        .contact-form-container label { /* ... estilos ... */ }
+        .contact-form-container input[type="text"], .contact-form-container input[type="email"], .contact-form-container textarea { /* ... estilos ... */ }
+        .contact-form-container textarea { /* ... estilos ... */ }
+        .contact-form-container button { /* ... estilos ... */ }
+        .chat-widget-container { /* ... estilos ... */ }
+        .chat-widget-container h4 { /* ... estilos ... */ }
+        .chat-widget-container p { /* ... estilos ... */ }
+        .chat-widget-container iframe { /* ... estilos ... */ }
+
+        /* --- 10. Footer y Responsive --- */
+        footer { /* ... estilos ... */ }
+        
+        /* Ajuste Responsive (Dos columnas en escritorio) */
+        @media (min-width: 900px) {
+            .contacto-chat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            header nav {
+                flex-direction: row; /* Navbar en línea para escritorio */
+                justify-content: space-between; /* Distribuye logo a izquierda y menú a derecha */
+            }
+            header h1 { 
+                margin: 0; 
+            }
+        }
+        @media (max-width: 768px) {
+            .contact-form-container form {
+                grid-template-columns: 1fr;
+            }
+            .contact-form-container .full-width {
+                grid-column: 1 / 2;
+            }
+            .tab-nav { flex-direction: column; gap: 5px; }
+            .tab-btn { border-radius: 6px; border-bottom: 1px solid #ccc; }
+            .chat-widget-container { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h1>DOMINIO DEPORTIVO</h1>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#articulos">Artículos</a></li>
+                <li><a href="#asesoramiento">Asesoría</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h2>**¡Alcanza tu Máximo Potencial!**</h2>
+        <p>Tu destino para el mejor equipo deportivo y la guía experta para impulsar tu carrera como deportista creciente. **La disciplina es la clave del dominio.**</p>
+        <a href="#articulos" class="btn-principal">Ver Productos Destacados</a>
+    </section>
+
+    <div class="contenedor">
+        
+        <section id="articulos">
+            <h3>🛒 Artículos Deportivos de Alto Rendimiento</h3>
+            
+            <div class="productos-grid">
+                <article class="producto-card">
+                    <img src="https://cdn.pixabay.com/photo/2016/11/22/22/38/football-1851213_1280.jpg" alt="Balón de Fútbol o baloncesto en una red">
+                    <h4>Balón de Partido Élite</h4>
+                    <p>Diseño aerodinámico y agarre superior para el control total. Ideal para entrenamientos y competencias de alto nivel.</p>
+                    <p class="precio">$59.99</p>
+                    <button class="btn-principal">Comprar Ahora</button>
+                </article>
+
+                <article class="producto-card">
+                    <img src="https://cdn.pixabay.com/photo/2014/12/10/20/46/running-shoes-563603_1280.jpg" alt="Zapatillas de correr en el suelo">
+                    <h4>Tenis de Running X-Speed</h4>
+                    <p>Amortiguación reactiva con fibra de carbono. Ligeros y duraderos, diseñados para romper tus récords personales.</p>
+                    <p class="precio">$129.99</p>
+                    <button class="btn-principal">Comprar Ahora</button>
+                </article>
+
+                <article class="producto-card">
+                    <img src="https://cdn.pixabay.com/photo/2016/08/17/14/09/running-1600115_1280.jpg" alt="Ropa deportiva de alto contraste">
+                    <h4>Camiseta de Compresión Pro</h4>
+                    <p>Tecnología de secado rápido y compresión muscular. Mantiene tu cuerpo a la temperatura ideal durante el esfuerzo máximo.</p>
+                    <p class="precio">$34.50</p>
+                    <button class="btn-principal">Comprar Ahora</button>
+                </article>
+            </div>
+        </section>
+        
+        <section id="asesoramiento">
+            <h3>🚀 Asesoramiento Integral al Deportista</h3>
+            <p style="text-align: center; font-style: italic;">Explora nuestras áreas de especialización haciendo clic en las pestañas:</p>
+
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="mostrarPestana('tab-mentalidad', this)">Mentalidad de Éxito</button>
+                <button class="tab-btn" onclick="mostrarPestana('tab-carrera', this)">Planificación de Carrera</button>
+                <button class="tab-btn" onclick="mostrarPestana('tab-entrenamiento', this)">Optimización y Salud</button>
+            </div>
+
+            <div id="tab-mentalidad" class="tab-content active">
+                <h4>🎯 Entrenamiento Mental y Concentración</h4>
+                <p>El deporte es 80% mental. Te ayudamos a desarrollar la fortaleza psicológica necesaria para competir al más alto nivel. Nuestros programas incluyen la gestión de estrés, la visualización y el desarrollo de resiliencia.</p>
+                <a href="#" class="btn-principal">Reservar Sesión Mental</a>
+            </div>
+
+            <div id="tab-carrera" class="tab-content">
+                <h4>💼 Oportunidades y Patrocinios</h4>
+                <p>Convertir tu pasión en una carrera profesional requiere estrategia. Te conectamos con las mejores oportunidades, desde becas hasta negociación de contratos y manejo de marca personal.</p>
+                <a href="#" class="btn-principal">Iniciar Plan de Carrera</a>
+            </div>
+
+            <div id="tab-entrenamiento" class="tab-content">
+                <h4>🧬 Ciencia del Rendimiento y Prevención</h4>
+                <p>Nuestros expertos en ciencias del deporte te garantizan que cada minuto de entrenamiento sea efectivo y seguro, incluyendo nutrición personalizada, prevención de lesiones y uso de tecnología de rendimiento.</p>
+                <a href="#" class="btn-principal">Solicitar Análisis de Rendimiento</a>
+            </div>
+        </section>
+        
+        <section id="galeria">
+            <h3>📸 Momentos de Dominio y Esfuerzo</h3>
+            
+            <div class="galeria-grid">
+                <div class="galeria-item"><img src="https://cdn.pixabay.com/photo/2016/11/29/03/40/man-1867175_1280.jpg" alt="Jugador de fútbol americano celebrando"></div>
+                <div class="galeria-item"><img src="https://cdn.pixabay.com/photo/2015/07/28/22/05/rugby-865037_1280.jpg" alt="Atleta saltando obstáculos"></div>
+                <div class="galeria-item"><img src="https://cdn.pixabay.com/photo/2017/01/14/10/56/athlete-1979313_1280.jpg" alt="Atleta corriendo en primer plano"></div>
+                <div class="galeria-item"><img src="https://cdn.pixabay.com/photo/2017/03/09/16/06/equipment-2129339_1280.jpg" alt="Equipamiento deportivo de cerca"></div>
+            </div>
+        </section>
+        
+        <section class="testimonios">
+            <h3>🗣️ Historias de Éxito</h3>
+            
+            <div class="testimonio-card">
+                <p>"Desde que uso el equipo de Dominio Deportivo y sigo su plan de mentalidad, mis tiempos de carrera han mejorado un 15%. La asesoría es un cambio total."</p>
+                <p>— **Andrea P., Corredora de Maratón**</p>
+            </div>
+            <div class="testimonio-card">
+                <p>"Me ayudaron a conseguir una beca universitaria en Estados Unidos. Sin su guía de planificación de carrera, esto no hubiera sido posible. ¡Gracias por el apoyo integral!"</p>
+                <p>— **Marco L., Futbolista en Crecimiento**</p>
+            </div>
+        </section>
+        
+        <section id="contacto" class="contacto-chat-grid">
+            <h3>📧 Contáctanos y Chat en Vivo</h3>
+            
+            <div class="contact-form-container">
+                <p style="text-align: center; margin-bottom: 30px;">¿Tienes alguna pregunta o quieres recibir ofertas exclusivas? ¡Escríbenos!</p>
+                <form action="#" method="POST">
+                    <div>
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div>
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="full-width">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="Ej: Consulta sobre artículos / Quiero asesoría">
+                    </div>
+                    <div class="full-width">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje"></textarea>
+                    </div>
+                    <div class="full-width">
+                        <button type="submit" class="btn-principal">Enviar Mensaje y Suscribirme</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="chat-widget-container">
+                <h4>💬 Chatea con Nuestro Asistente IA</h4>
+                <p>Obtén respuestas instantáneas sobre nuestros productos y planes de asesoría. **La función de chat está activa en todo momento.**</p>
+                <iframe src="https://www.stack-ai.com/chat/68e9b1ff44ff763b605fb6c0-5QQ2FrLBasdbTKVvW1eP4R" 
+                        frameborder="0" 
+                        allowfullscreen 
+                        title="Stack AI Chat Widget"
+                        ></iframe>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer id="footer">
+        <p>&copy; 2025 Dominio Deportivo. **¡Juega con pasión, entrena con dominio!**</p>
+        <p>Contáctanos en: <a href="mailto:info@dominio-deportivo.com" style="color: #ff9999; text-decoration: none;">info@dominio-deportivo.com</a></p>
+    </footer>
+
+    <script>
+        /**
+         * Función para mostrar el contenido de una pestaña específica y ocultar las demás.
+         */
+        function mostrarPestana(tabId, clickedButton) {
+            // 1. Ocultar todos los contenidos de las pestañas
+            const contenidos = document.querySelectorAll('.tab-content');
+            contenidos.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // 2. Desactivar todos los botones de la navegación
+            const botones = document.querySelectorAll('.tab-btn');
+            botones.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 3. Mostrar el contenido que corresponde al ID
+            const contenidoAMostrar = document.getElementById(tabId);
+            if (contenidoAMostrar) {
+                contenidoAMostrar.classList.add('active');
+            }
+
+            // 4. Marcar el botón presionado como activo
+            clickedButton.classList.add('active');
+        }
+    </script>
+</body>
+  </html>
+                  
